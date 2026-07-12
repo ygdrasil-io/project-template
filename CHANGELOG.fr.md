@@ -11,6 +11,7 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Modifié
 - Gradle 9.5.0 → 9.6.1
+- Ajout de contrôles bloquants pour les pull requests, alignés sur `CONTRIBUTING.md`.
 
 ### Ajouté
 - Template de projet KMP (Android, iOS, Desktop)
