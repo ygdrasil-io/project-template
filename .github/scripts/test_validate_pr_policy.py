@@ -47,7 +47,6 @@ def make_body(
 
     changelog_lines = [
         f"- [{'x' if changelog_state == 'updated' else ' '}] CHANGELOG.md has been updated",
-        f"- [{'x' if changelog_state == 'updated' else ' '}] CHANGELOG.fr.md has been updated",
         f"- [{'x' if changelog_state == 'no' else ' '}] No changelog update needed: {changelog_reason}",
     ]
     documentation_line = f"- [{'x' if documentation_updated else ' '}] Documentation updated if needed"
@@ -97,7 +96,7 @@ class ValidatePrPolicyTests(unittest.TestCase):
                     'allowed_types = ["feat", "fix", "build", "chore", "ci", "docs", "perf", "refactor", "test", "style"]',
                     'allowed_scopes = ["shared", "buildSrc", "docs", "release"]',
                     'branch_prefixes = ["feat/", "fix/", "chore/"]',
-                    'changelog_files = ["CHANGELOG.md", "CHANGELOG.fr.md"]',
+                    'changelog_files = ["CHANGELOG.md"]',
                     'required_sections = ["Description", "Type of Change", "Checklist", "Screenshots (if applicable)", "Additional Notes"]',
                     "",
                 ]
@@ -144,7 +143,7 @@ class ValidatePrPolicyTests(unittest.TestCase):
             title="feat(shared): add policy validation",
             body=make_body(selected_type="feat", changelog_state="updated", documentation_updated=False),
             branch="feat/add-policy-validation",
-            changed_files=["src/main.py", "CHANGELOG.md", "CHANGELOG.fr.md"],
+            changed_files=["src/main.py", "CHANGELOG.md"],
             commit_subjects=["feat(shared): add policy validation", "docs: update release notes"],
             base_ancestor=True,
             merge_commits=0,
@@ -156,7 +155,7 @@ class ValidatePrPolicyTests(unittest.TestCase):
             title="add policy validation",
             body=make_body(),
             branch="feat/add-policy-validation",
-            changed_files=["src/main.py", "CHANGELOG.md", "CHANGELOG.fr.md"],
+            changed_files=["src/main.py", "CHANGELOG.md"],
             commit_subjects=["feat(shared): add policy validation"],
             base_ancestor=True,
             merge_commits=0,
@@ -168,7 +167,7 @@ class ValidatePrPolicyTests(unittest.TestCase):
             title="feat(shared): add policy validation",
             body=make_body(),
             branch="main/add-policy-validation",
-            changed_files=["src/main.py", "CHANGELOG.md", "CHANGELOG.fr.md"],
+            changed_files=["src/main.py", "CHANGELOG.md"],
             commit_subjects=["feat(shared): add policy validation"],
             base_ancestor=True,
             merge_commits=0,
@@ -198,7 +197,6 @@ class ValidatePrPolicyTests(unittest.TestCase):
                 "## Checklist",
                 "",
                 "- [x] CHANGELOG.md has been updated",
-                "- [x] CHANGELOG.fr.md has been updated",
                 "- [ ] No changelog update needed: release notes are tracked elsewhere",
                 "- [ ] Documentation updated if needed",
                 "",
@@ -210,7 +208,7 @@ class ValidatePrPolicyTests(unittest.TestCase):
             title="feat(shared): add policy validation",
             body=body,
             branch="feat/add-policy-validation",
-            changed_files=["src/main.py", "CHANGELOG.md", "CHANGELOG.fr.md"],
+            changed_files=["src/main.py", "CHANGELOG.md"],
             commit_subjects=["feat(shared): add policy validation"],
             base_ancestor=True,
             merge_commits=0,
@@ -222,7 +220,7 @@ class ValidatePrPolicyTests(unittest.TestCase):
             title="feat(shared): add policy validation",
             body=make_body(selected_types=["feat", "docs"]),
             branch="feat/add-policy-validation",
-            changed_files=["src/main.py", "CHANGELOG.md", "CHANGELOG.fr.md"],
+            changed_files=["src/main.py", "CHANGELOG.md"],
             commit_subjects=["feat(shared): add policy validation"],
             base_ancestor=True,
             merge_commits=0,
@@ -234,12 +232,12 @@ class ValidatePrPolicyTests(unittest.TestCase):
             title="feat(shared): add policy validation",
             body=make_body(changelog_state="updated"),
             branch="feat/add-policy-validation",
-            changed_files=["src/main.py", "CHANGELOG.md"],
+            changed_files=["src/main.py"],
             commit_subjects=["feat(shared): add policy validation"],
             base_ancestor=True,
             merge_commits=0,
         )
-        self.assertInvalid(errors, "CHANGELOG.fr.md")
+        self.assertInvalid(errors, "CHANGELOG.md")
 
     def test_no_changelog_without_justification_is_rejected(self) -> None:
         errors = self.validate(
@@ -270,7 +268,7 @@ class ValidatePrPolicyTests(unittest.TestCase):
             title="feat(shared): add policy validation",
             body=make_body(),
             branch="feat/add-policy-validation",
-            changed_files=["src/main.py", "CHANGELOG.md", "CHANGELOG.fr.md"],
+            changed_files=["src/main.py", "CHANGELOG.md"],
             commit_subjects=["add policy validation"],
             base_ancestor=True,
             merge_commits=0,
@@ -282,7 +280,7 @@ class ValidatePrPolicyTests(unittest.TestCase):
             title="feat(shared): add policy validation",
             body=make_body(),
             branch="feat/add-policy-validation",
-            changed_files=["src/main.py", "CHANGELOG.md", "CHANGELOG.fr.md"],
+            changed_files=["src/main.py", "CHANGELOG.md"],
             commit_subjects=["feat(shared): add policy validation"],
             base_ancestor=False,
             merge_commits=0,
@@ -294,7 +292,7 @@ class ValidatePrPolicyTests(unittest.TestCase):
             title="feat(shared): add policy validation",
             body=make_body(),
             branch="feat/add-policy-validation",
-            changed_files=["src/main.py", "CHANGELOG.md", "CHANGELOG.fr.md"],
+            changed_files=["src/main.py", "CHANGELOG.md"],
             commit_subjects=["feat(shared): add policy validation"],
             base_ancestor=True,
             merge_commits=1,

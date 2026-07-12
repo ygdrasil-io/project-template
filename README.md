@@ -49,7 +49,7 @@ Contributions are welcome! See:
 - [🇬🇧 Code of Conduct](CODE_OF_CONDUCT.md) / [🇫🇷 Code de Conduite](CODE_OF_CONDUCT.fr.md)
 - [🇬🇧 Security Policy](SECURITY.md) / [🇫🇷 Politique de Sécurité](SECURITY.fr.md)
 - [🇬🇧 Support](SUPPORT.md) / [🇫🇷 Assistance](SUPPORT.fr.md)
-- [🇬🇧 Changelog](CHANGELOG.md) / [🇫🇷 Journal des modifications](CHANGELOG.fr.md)
+- [Changelog](CHANGELOG.md)
 
 ---
 

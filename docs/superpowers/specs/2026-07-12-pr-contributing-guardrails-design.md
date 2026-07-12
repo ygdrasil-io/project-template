@@ -20,7 +20,7 @@ The validator blocks a PR when:
 - the title is not `<type>(<scope>): <description>` with an allowed type and scope;
 - the source branch is not `feat/*`, `fix/*`, or `chore/*`;
 - the PR body is missing required sections, has more than one selected change type, or does not select exactly one changelog decision;
-- the changelog decision claims an update without both `CHANGELOG.md` and `CHANGELOG.fr.md`, or claims no update without a non-empty justification;
+- the changelog decision claims an update without `CHANGELOG.md`, or claims no update without a non-empty justification;
 - the PR changes `docs/` without selecting the documentation update decision;
 - a commit subject in the PR is not Conventional Commits compliant;
 - the base commit is not an ancestor of the head commit, or the PR contains merge commits.
@@ -35,4 +35,4 @@ The repository ruleset for `master` must require the `PR policy` and `KMP Starte
 
 - The workflow uses Python 3.12+ and no third-party Python dependency.
 - Existing Gradle CI commands remain unchanged.
-- `CONTRIBUTING.md` becomes the sole contribution guide; `CHANGELOG.fr.md` remains part of the bilingual changelog contract.
+- `CONTRIBUTING.md` becomes the sole contribution guide; `CHANGELOG.md` is the sole changelog.

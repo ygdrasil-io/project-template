@@ -42,7 +42,7 @@ These are the checks that must pass before merge. They are enforced by the PR po
 - Use the exact [PR template](.github/PULL_REQUEST_TEMPLATE.md) headings: `Description`, `Type of Change`, `Checklist`, `Screenshots (if applicable)`, and `Additional Notes`.
 - Select exactly one change type checkbox in the PR body.
 - Record the changelog decision explicitly in the PR checklist:
-  - check both `CHANGELOG.md has been updated` and `CHANGELOG.fr.md has been updated`, or
+  - check `CHANGELOG.md has been updated`, or
   - check `No changelog update needed:` and provide a justification.
 - Record the documentation decision explicitly by checking or leaving unchecked `Documentation updated if needed`.
 - The blocking GitHub checks are `PR policy` and `build-and-test`.
@@ -70,7 +70,7 @@ Before submitting a PR, make sure:
 - [ ] Title follows Conventional Commits format
 - [ ] Commit subjects follow Conventional Commits format
 - [ ] PR body uses the required template headings and exactly one change type
-- [ ] `CHANGELOG.md` and `CHANGELOG.fr.md` are both updated, or the PR body justifies why no changelog update is needed
+- [ ] `CHANGELOG.md` is updated, or the PR body justifies why no changelog update is needed
 - [ ] Documentation decision is recorded in the PR body
 - [ ] Branch is rebased on `master` with no merge commits
 - [ ] Branch uses a permitted prefix: `feat/`, `fix/`, or `chore/`
@@ -148,7 +148,7 @@ docs: update README with new badges
    - Title in Conventional Commits format
    - Reference related issues
    - Select exactly one change type
-   - Declare the changelog decision for both `CHANGELOG.md` and `CHANGELOG.fr.md`
+   - Declare the changelog decision for `CHANGELOG.md`
    - Record the documentation decision explicitly
 
 2. **Review**

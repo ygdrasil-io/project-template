@@ -24,7 +24,6 @@ Before submitting this PR:
 - [ ] Title follows Conventional Commits format
 - [ ] Tests pass locally (`./gradlew :shared:jvmTest`)
 - [ ] CHANGELOG.md has been updated
-- [ ] CHANGELOG.fr.md has been updated
 - [ ] No changelog update needed: explain why no changelog entry is required
 - [ ] Documentation updated if needed
 - [ ] Changes are compatible with all targets (Android, iOS, JVM)

@@ -121,8 +121,8 @@ def validate_changelog_selection(body: str, changed_files: Iterable[str], policy
     changed = set(changed_files)
     changelog_files = list(policy["changelog_files"])
     update_markers = {
-        changelog_files[0]: f"- [x] {changelog_files[0]} has been updated",
-        changelog_files[1]: f"- [x] {changelog_files[1]} has been updated",
+        name: f"- [x] {name} has been updated"
+        for name in changelog_files
     }
     no_update_marker = "- [x] No changelog update needed:"
 
@@ -135,7 +135,7 @@ def validate_changelog_selection(body: str, changed_files: Iterable[str], policy
         if missing_files:
             errors.append(f"changed files are missing required changelog file(s): {', '.join(missing_files)}")
         if len(checked_updates) != len(changelog_files):
-            errors.append("PR body must select both changelog files when declaring a changelog update")
+            errors.append("PR body must select all configured changelog files when declaring a changelog update")
         if no_update_checked:
             errors.append("PR body must not select no-changelog together with changelog updates")
         return errors
@@ -147,7 +147,7 @@ def validate_changelog_selection(body: str, changed_files: Iterable[str], policy
             return ["PR body must provide a justification for the no-changelog decision"]
         return []
 
-    return ["PR body must select either both changelog files or a no-changelog decision"]
+    return ["PR body must select the configured changelog files or a no-changelog decision"]
 
 
 def validate_documentation_selection(body: str, changed_files: Iterable[str]) -> list[str]:

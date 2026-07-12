@@ -13,7 +13,7 @@
 - Allowed PR title types: `feat`, `fix`, `build`, `chore`, `ci`, `docs`, `perf`, `refactor`, `test`, `style`.
 - Allowed PR title scopes: `shared`, `buildSrc`, `docs`, `release`.
 - Allowed source branch prefixes: `feat/`, `fix/`, `chore/`.
-- Both `CHANGELOG.md` and `CHANGELOG.fr.md` are required when a PR declares a changelog update.
+- `CHANGELOG.md` is required when a PR declares a changelog update.
 - `CONTRIBUTING.fr.md` is removed; `CONTRIBUTING.md` is the sole contribution guide.
 - No third-party Python dependency may be added.
 
@@ -96,9 +96,9 @@
 
 - [ ] **Step 1: Update the PR template with all allowed types and explicit documentation/changelog decisions.**
 
-  Include one checkbox for each allowed type, one checked-or-unchecked changelog decision for both changelog files, and one checked-or-unchecked documentation decision. Keep the issue reference and existing screenshots/notes sections.
+  Include one checkbox for each allowed type, one checked-or-unchecked changelog decision for `CHANGELOG.md`, and one checked-or-unchecked documentation decision. Keep the issue reference and existing screenshots/notes sections.
 
-- [ ] **Step 2: Update `CONTRIBUTING.md` to describe the automated policy and bilingual changelog requirement.**
+- [ ] **Step 2: Update `CONTRIBUTING.md` to describe the automated policy and single changelog requirement.**
 
   Document the enforced title, branch, history, PR body, test, changelog, and repository ruleset requirements. State that `CONTRIBUTING.md` is the sole contribution guide.
 
@@ -110,7 +110,7 @@
 
   Run: `rg -n 'CONTRIBUTING\.fr|CHANGELOG\.md|CHANGELOG\.fr\.md|PR policy|build-and-test' CONTRIBUTING.md README.md .github && git diff --check`
 
-  Expected: no `CONTRIBUTING.fr.md` reference, both changelog files and both required checks are documented, and `git diff --check` exits `0`.
+  Expected: no obsolete French contribution or changelog reference, the changelog and both required checks are documented, and `git diff --check` exits `0`.
 
 - [ ] **Step 5: Commit the documentation unit.**
 
