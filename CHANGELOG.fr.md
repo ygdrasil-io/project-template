@@ -18,5 +18,5 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Code de Conduite, CONTRIBUTING, SECURITY, SUPPORT, CHANGELOG
 
 ### Construit avec
-- Kotlin 2.3.21, Gradle 9.5.0, AGP 9.0.0
-- Koin 4.0.0, Ktor 3.0.3, Compose Multiplatform 1.7.3
+- Kotlin 2.4.0, Gradle 9.5.0, AGP 9.0.0
+- Koin 4.0.0, Ktor 3.0.3, Compose Multiplatform 1.11.1

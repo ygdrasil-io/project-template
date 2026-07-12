@@ -8,7 +8,7 @@ This site centralizes all technical documentation, architecture guidelines, and 
 
 *   **Complete Multiplatform Support**: Code sharing targeting **Android**, **iOS**, and **Desktop (JVM)**.
 *   **Guided Architecture (Clean Architecture / DDD)**: Strict separation of business logic (Domain), infrastructure (Data), and user interface (Presentation).
-*   **Modern Tech Stack**: **Kotlin 2.3.21**, **Gradle 9.5.0**, **AGP 9.0.0**, and **Java 25**.
+*   **Modern Tech Stack**: **Kotlin 2.4.0**, **Gradle 9.5.0**, **AGP 9.0.0**, and **Java 25**.
 *   **Conditional Continuous Integration**: A double-speed CI/CD workflow (10-second JVM Fast-Track vs full Deep-Testing suite before merging into `master`).
 *   **API Documentation Engine**: Automated API doc generation via **Dokka v2** and beautiful rendering through **MkDocs Material**.
 
