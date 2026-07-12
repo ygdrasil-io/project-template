@@ -1,6 +1,6 @@
 # Contributing Guide
 
-Thank you for contributing to this project. This file is the sole contribution guide for the repository and defines the automated contract enforced by the pull request policy, CI checks, and the `master` branch ruleset.
+Thank you for contributing to this project. This file is the sole contribution guide for the repository and defines the automated contract enforced by the pull request policy, CI checks, and the `master` branch ruleset. It also records maintainer-reviewed expectations that apply when relevant.
 
 ## Code of Conduct
 
@@ -43,11 +43,17 @@ Every pull request must satisfy the repository contract below before it can merg
   - check both `CHANGELOG.md has been updated` and `CHANGELOG.fr.md has been updated`, or
   - check `No changelog update needed:` and provide a justification.
 - Record the documentation decision explicitly by checking or leaving unchecked `Documentation updated if needed`.
-- Reference the related issue in the description and keep screenshots / additional notes sections when relevant.
 - Run local verification before requesting review: `./gradlew :shared:jvmTest`.
 - The blocking GitHub checks are `PR policy` and `build-and-test`.
 - The `master` branch ruleset requires no direct pushes, one approval, resolved review conversations, up-to-date branches, linear history, squash-only merges, and automatic branch deletion after merge.
 - Maintainer-only exceptions must stay limited to the repository ruleset bypass configuration documented in [.github/REPOSITORY_RULESET.md](.github/REPOSITORY_RULESET.md).
+
+### Maintainer-reviewed expectations
+
+These items are reviewed by maintainers when applicable; they are not automatically enforced by CI or the branch ruleset.
+
+- Reference the related issue in the PR description when relevant.
+- Keep the `Screenshots (if applicable)` and `Additional Notes` sections when relevant.
 
 ### Submission checklist
 
