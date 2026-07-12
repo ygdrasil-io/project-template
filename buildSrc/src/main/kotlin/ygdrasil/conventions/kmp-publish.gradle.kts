@@ -5,7 +5,9 @@ plugins {
 }
 
 group = "io.ygdrasil.shared"
-version = project.findProperty("releaseVersion") as? String ?: "1.0.0-SNAPSHOT"
+version = (project.findProperty("releaseVersion") as? String)
+    ?.takeIf { it.isNotBlank() }
+    ?: "1.0.0-SNAPSHOT"
 
 val isPublishing = project.findProperty("signingInMemoryKey")?.toString()?.isNotBlank() == true
     || project.findProperty("signing.keyId")?.toString()?.isNotBlank() == true
