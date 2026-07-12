@@ -6,10 +6,6 @@ plugins {
     id("org.jetbrains.dokka")
 }
 
-dependencies {
-    dokkaPlugin("org.jetbrains.dokka:gfm-plugin:2.2.0")
-}
-
 dokka {
     moduleName.set("shared")
     dokkaSourceSets.configureEach {

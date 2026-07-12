@@ -5,7 +5,8 @@ repo_url: https://github.com/ygdrasil-io/project-template
 repo_name: ygdrasil-io/project-template
 
 docs_dir: docs
-site_dir: _site
+site_dir: ../_site
+use_directory_urls: false
 
 theme:
   name: material
@@ -45,17 +46,23 @@ markdown_extensions:
   - toc:
       permalink: true
 
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+
+# !!! EMBEDDED DOKKA START, DO NOT COMMIT !!! #
+# !!! EMBEDDED DOKKA END, DO NOT COMMIT !!! #
+
 plugins:
   - search
-  - awesome-pages:
-      collapse_single_pages: true
   - i18n:
-      default_language: en
       languages:
         - locale: en
           name: English
           default: true
+          build: true
         - locale: fr
           name: Français
+          build: true
           site_name: Starter Pack KMP
           site_description: Documentation Technique pour KMP Starter Pack

@@ -20,6 +20,9 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Templates GitHub (issues, PR)
 - Code de Conduite, CONTRIBUTING, SECURITY, SUPPORT, CHANGELOG
 
+### Modifié
+- Remplacement de la chaîne Dokka GFM et du post-traitement Python par Dokka for Material for MkDocs.
+
 ### Construit avec
 - Kotlin 2.4.0, Gradle 9.6.1, AGP 9.0.0
 - Koin 4.0.0, Ktor 3.0.3, Compose Multiplatform 1.11.1

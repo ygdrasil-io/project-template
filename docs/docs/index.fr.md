@@ -43,12 +43,12 @@ Le module partagé `:shared` suit les directives fournies par le skill **Archite
 ./gradlew allTests
 ```
 
-### Générer localement la documentation de l'API (Dokka GFM)
+### Générer et intégrer localement la documentation de l'API (Dokka → MkDocs)
 ```bash
-./gradlew :shared:dokkaGfm
+./gradlew :docs:embedDokkaIntoMkDocs
 ```
 
 ### Compiler localement le site MkDocs
 ```bash
-mkdocs build
+mkdocs build -f docs/mkdocs.yml
 ```
