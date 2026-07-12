@@ -46,8 +46,8 @@ Avant de soumettre une PR, assurez-vous que :
 # Tous les tests
 ./gradlew allTests
 
-# Génération documentation API
-./gradlew :shared:dokkaGfm
+# Générer et intégrer la documentation API dans MkDocs
+./gradlew :docs:embedDokkaIntoMkDocs
 ```
 
 ### Conventional Commits

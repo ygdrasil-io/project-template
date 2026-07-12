@@ -43,12 +43,12 @@ The shared module `:shared` strictly follows the guidelines of the **Kotlin Arch
 ./gradlew allTests
 ```
 
-### Generate API documentation locally (Dokka GFM)
+### Generate and embed API documentation locally (Dokka → MkDocs)
 ```bash
-./gradlew :shared:dokkaGfm
+./gradlew :docs:embedDokkaIntoMkDocs
 ```
 
 ### Compile the MkDocs site locally
 ```bash
-mkdocs build
+mkdocs build -f docs/mkdocs.yml
 ```

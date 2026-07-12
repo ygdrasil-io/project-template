@@ -27,9 +27,9 @@ Checklist of files to modify when starting a new project from this template.
 
 ## Documentation
 
-- [ ] `mkdocs.yml` — update `site_name`, `site_url`, `repo_url`, `repo_name`
-- [ ] `docs/index.md` — rewrite for your project
-- [ ] `docs/index.fr.md` — rewrite for your project (or delete if not needed)
+- [ ] `docs/mkdocs.yml` — update `site_name`, `site_url`, `repo_url`, `repo_name`
+- [ ] `docs/docs/index.md` — rewrite for your project
+- [ ] `docs/docs/index.fr.md` — rewrite for your project (or delete if not needed)
 
 ## License
 
@@ -43,4 +43,4 @@ Checklist of files to modify when starting a new project from this template.
 
 - [ ] `./gradlew build` succeeds
 - [ ] `./gradlew :shared:jvmTest` passes
-- [ ] `mkdocs build` works
+- [ ] `mkdocs build -f docs/mkdocs.yml` works
