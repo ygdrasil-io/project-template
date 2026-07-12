@@ -47,7 +47,7 @@ These are the checks that must pass before merge. They are enforced by the PR po
 - Record the documentation decision explicitly by checking or leaving unchecked `Documentation updated if needed`.
 - The blocking GitHub checks are `PR policy` and `build-and-test`.
 - The `master` branch ruleset requires no direct pushes, one approval, resolved review conversations, branches up to date with `master`, linear history, and squash-only merges.
-- Maintainer-only exceptions must stay limited to the repository ruleset bypass configuration documented in [.github/REPOSITORY_RULESET.md](.github/REPOSITORY_RULESET.md).
+- Maintainer-only exceptions must stay limited to the bypass configuration of the GitHub repository ruleset.
 
 Repository settings automatically delete head branches after successful merges.
 
