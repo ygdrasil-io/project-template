@@ -175,6 +175,48 @@ class ValidatePrPolicyTests(unittest.TestCase):
         )
         self.assertInvalid(errors, "branch")
 
+    def test_missing_required_body_section_is_rejected(self) -> None:
+        body = "\n".join(
+            [
+                "## Description",
+                "",
+                "Brief summary.",
+                "",
+                "## Type of Change",
+                "",
+                "- [x] `feat` — New feature",
+                "- [ ] `fix` — Bug fix",
+                "- [ ] `build` — Build or dependencies",
+                "- [ ] `chore` — Maintenance or tooling",
+                "- [ ] `ci` — CI/CD configuration",
+                "- [ ] `docs` — Documentation",
+                "- [ ] `perf` — Performance improvement",
+                "- [ ] `refactor` — Refactoring",
+                "- [ ] `test` — Tests",
+                "- [ ] `style` — Code style",
+                "",
+                "## Checklist",
+                "",
+                "- [x] CHANGELOG.md has been updated",
+                "- [x] CHANGELOG.fr.md has been updated",
+                "- [ ] No changelog update needed: release notes are tracked elsewhere",
+                "- [ ] Documentation updated if needed",
+                "",
+                "## Additional Notes",
+                "",
+            ]
+        )
+        errors = self.validate(
+            title="feat(shared): add policy validation",
+            body=body,
+            branch="feat/add-policy-validation",
+            changed_files=["src/main.py", "CHANGELOG.md", "CHANGELOG.fr.md"],
+            commit_subjects=["feat(shared): add policy validation"],
+            base_ancestor=True,
+            merge_commits=0,
+        )
+        self.assertInvalid(errors, "Screenshots (if applicable)")
+
     def test_two_selected_change_types_are_rejected(self) -> None:
         errors = self.validate(
             title="feat(shared): add policy validation",

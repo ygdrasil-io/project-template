@@ -6,10 +6,7 @@ import sys
 from pathlib import Path
 from typing import Iterable
 
-try:
-    import tomllib
-except ModuleNotFoundError:  # pragma: no cover - Python < 3.11 is unsupported here.
-    import tomli as tomllib  # type: ignore[no-redef]
+import tomllib
 
 
 TITLE_RE = re.compile(
