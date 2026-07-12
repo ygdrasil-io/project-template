@@ -9,6 +9,9 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased] - Non publié
 
+### Modifié
+- Gradle 9.5.0 → 9.6.1
+
 ### Ajouté
 - Template de projet KMP (Android, iOS, Desktop)
 - Architecture Clean Architecture / DDD
@@ -18,5 +21,5 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Code de Conduite, CONTRIBUTING, SECURITY, SUPPORT, CHANGELOG
 
 ### Construit avec
-- Kotlin 2.4.0, Gradle 9.5.0, AGP 9.0.0
+- Kotlin 2.4.0, Gradle 9.6.1, AGP 9.0.0
 - Koin 4.0.0, Ktor 3.0.3, Compose Multiplatform 1.11.1
