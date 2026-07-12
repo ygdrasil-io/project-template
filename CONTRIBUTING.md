@@ -30,10 +30,12 @@ This project follows a [Code of Conduct](CODE_OF_CONDUCT.md). By participating, 
 
 Every pull request must satisfy the repository contract below before it can merge.
 
-### Required contract
+### Machine-enforced blocking rules
+
+These are the checks that must pass before merge. They are enforced by the PR policy, CI, or the protected `master` branch ruleset.
 
 - Open the PR from a branch prefixed with `feat/`, `fix/`, or `chore/`.
-- Keep history linear: rebase on the latest `master`, do not introduce merge commits, and keep commits atomic.
+- Keep history linear: rebase on the latest `master`, do not introduce merge commits, and keep the branch ancestry aligned with `master`.
 - Use Conventional Commits for the PR title and every commit subject: `<type>(<scope>): <description>`.
 - Allowed PR and commit types are `feat`, `fix`, `build`, `chore`, `ci`, `docs`, `perf`, `refactor`, `test`, and `style`.
 - Allowed scopes are `shared`, `buildSrc`, `docs`, and `release`.
@@ -43,28 +45,42 @@ Every pull request must satisfy the repository contract below before it can merg
   - check both `CHANGELOG.md has been updated` and `CHANGELOG.fr.md has been updated`, or
   - check `No changelog update needed:` and provide a justification.
 - Record the documentation decision explicitly by checking or leaving unchecked `Documentation updated if needed`.
-- Run local verification before requesting review: `./gradlew :shared:jvmTest`.
 - The blocking GitHub checks are `PR policy` and `build-and-test`.
-- The `master` branch ruleset requires no direct pushes, one approval, resolved review conversations, up-to-date branches, linear history, squash-only merges, and automatic branch deletion after merge.
+- The `master` branch ruleset requires no direct pushes, one approval, resolved review conversations, branches up to date with `master`, linear history, squash-only merges, and automatic branch deletion after merge.
 - Maintainer-only exceptions must stay limited to the repository ruleset bypass configuration documented in [.github/REPOSITORY_RULESET.md](.github/REPOSITORY_RULESET.md).
 
 ### Maintainer-reviewed expectations
 
 These items are reviewed by maintainers when applicable; they are not automatically enforced by CI or the branch ruleset.
 
+- Keep commits atomic when practical.
+- Run local verification before requesting review: `./gradlew :shared:jvmTest`.
 - Reference the related issue in the PR description when relevant.
+- Add screenshots when relevant.
 - Keep the `Screenshots (if applicable)` and `Additional Notes` sections when relevant.
 
 ### Submission checklist
 
 Before submitting a PR, make sure:
 
-- [ ] Tests pass locally (`./gradlew :shared:jvmTest`)
+**Blocking checks**
+
 - [ ] Title follows Conventional Commits format
+- [ ] Commit subjects follow Conventional Commits format
 - [ ] PR body uses the required template headings and exactly one change type
 - [ ] `CHANGELOG.md` and `CHANGELOG.fr.md` are both updated, or the PR body justifies why no changelog update is needed
 - [ ] Documentation decision is recorded in the PR body
 - [ ] Branch is rebased on `master` with no merge commits
+- [ ] Branch uses a permitted prefix: `feat/`, `fix/`, or `chore/`
+- [ ] The PR targets a branch that satisfies the protected `master` ruleset
+
+**Maintainer-reviewed expectations**
+
+- [ ] Tests pass locally (`./gradlew :shared:jvmTest`)
+- [ ] Commits are atomic when practical
+- [ ] The PR description references the related issue when relevant
+- [ ] Screenshots are included when relevant
+- [ ] Additional notes are included when relevant
 
 ### Local Build
 
