@@ -45,11 +45,11 @@ Les contributions sont les bienvenues ! Consultez :
 
 Contributions are welcome! See:
 
-- [🇬🇧 Contributing Guide](CONTRIBUTING.md) / [🇫🇷 Guide de contribution](CONTRIBUTING.fr.md)
+- [🇬🇧 Contributing Guide](CONTRIBUTING.md)
 - [🇬🇧 Code of Conduct](CODE_OF_CONDUCT.md) / [🇫🇷 Code de Conduite](CODE_OF_CONDUCT.fr.md)
 - [🇬🇧 Security Policy](SECURITY.md) / [🇫🇷 Politique de Sécurité](SECURITY.fr.md)
 - [🇬🇧 Support](SUPPORT.md) / [🇫🇷 Assistance](SUPPORT.fr.md)
-- [🇬🇧 Changelog](CHANGELOG.md) / [🇫🇷 Journal des modifications](CHANGELOG.fr.md)
+- [Changelog](CHANGELOG.md)
 
 ---
 
