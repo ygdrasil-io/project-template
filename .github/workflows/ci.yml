@@ -10,7 +10,7 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: macos-26 # Xcode 26 est requis par Compose Multiplatform 1.11.1 pour le link iOS
+    runs-on: macos-26 # Xcode 26 is required by Compose Multiplatform 1.11.1 for the iOS link
     
     steps:
       - name: Checkout Code
@@ -26,8 +26,8 @@ jobs:
       - name: Grant Execute Permission for Gradlew
         run: chmod +x gradlew
 
-      # Étape 1 : Détection du mode de test (Deep vs Fast-Track)
-      # On vérifie si la cible de la PR est 'master' ou si la branche courante est 'master'
+      # Step 1: Determine the test strategy (Deep vs Fast-Track)
+      # Check whether the PR targets 'master' or the current branch is 'master'
       - name: Determine Test Strategy
         id: test-strategy
         run: |
@@ -39,14 +39,14 @@ jobs:
             echo "Running JVM Fast-Track tests only."
           fi
 
-      # Étape 2 : Exécution Fast-Track (Uniquement JVM)
-      # Se lance si nous ne sommes pas sur une PR/push vers master
+      # Step 2: Run Fast-Track tests (JVM only)
+      # Runs when neither the PR base nor the current branch is 'master'
       - name: Run JVM Fast-Track Tests
         if: steps.test-strategy.outputs.strategy == 'fast-track'
         run: ./gradlew :shared:jvmTest --no-daemon --stacktrace
 
-      # Étape 3 : Exécution Deep (Tous les tests : JVM, Android, iOS Simulator/Link)
-      # Se lance uniquement pour les merges/PRs vers master
+      # Step 3: Run Deep tests (JVM, Android, and iOS Simulator/Link)
+      # Runs only for pushes to or pull requests targeting 'master'
       - name: Run Deep Tests (JVM, Android & iOS Simulator)
         if: steps.test-strategy.outputs.strategy == 'deep'
         run: ./gradlew allTests --no-daemon --stacktrace
